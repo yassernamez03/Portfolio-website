@@ -6,6 +6,7 @@ import { Layout } from '@components';
 import portrait from '@images/me.jpg';
 
 const sections = [
+  { id: 'map', label: 'Mind map' },
   { id: 'thesis', label: 'Thesis' },
   { id: 'trajectory', label: 'Trajectory' },
   { id: 'work', label: 'Selected work' },
@@ -16,9 +17,10 @@ const sections = [
 const projects = [
   {
     number: '01',
-    title: 'Agentic RAG Document Platform',
+    title: 'Agentic RAG Documentation Platform',
     type: 'AI systems',
     year: '2026',
+    github: 'https://github.com/yassernamez03/Agentic-RAG-Documentation-Platform',
     text:
       'A document intelligence platform that turns unstructured source material into grounded, inspectable answers.',
   },
@@ -26,23 +28,26 @@ const projects = [
     number: '02',
     title: 'Intelligent Job Application Assistant',
     type: 'Applied AI',
-    year: '2025',
+    year: '2026',
+    github: 'https://github.com/yassernamez03/Intelligent-job-application-Assistant',
     text:
       'A job-search copilot that analyzes postings and turns candidate context into clearer application decisions.',
   },
   {
     number: '03',
-    title: 'Diabetic Retinopathy Detection',
+    title: 'Diabetic Retinopathy Detection App',
     type: 'Computer vision',
-    year: '2025',
+    year: '2026',
+    github: 'https://github.com/yassernamez03/Diabetic-Retinopathy-Detection-App',
     text:
       'A medical imaging workflow built around responsible experimentation and interpretable model evaluation.',
   },
   {
     number: '04',
-    title: 'Secure Recipe Management',
+    title: 'Secure Recipe Management System',
     type: 'Full stack',
-    year: '2025',
+    year: '2026',
+    github: 'https://github.com/yassernamez03/Secure-Recipe-Management-System',
     text:
       'A secure web application pairing practical product design with authentication and server-side data protection.',
   },
@@ -71,6 +76,83 @@ const timeline = [
       'Started contributing to campus technical communities through workshops, hackathon preparation, and collaborative projects.',
   },
 ];
+
+const mindMapBranches = {
+  left: [
+    {
+      id: 'education',
+      title: 'Education',
+      nodes: [{ label: 'Software Engineering student' }, { label: 'ENSET Mohammedia · Morocco' }],
+    },
+    {
+      id: 'skills',
+      title: 'Focus areas',
+      nodes: [
+        { label: 'Applied AI · RAG · LangGraph' },
+        { label: 'Full-stack · React · Next.js' },
+        { label: 'Python · FastAPI · Java · Spring' },
+        { label: 'Cloud · DevOps · Security' },
+      ],
+    },
+    {
+      id: 'credentials',
+      title: 'Credentials',
+      nodes: [
+        {
+          label: 'Create an AI agent · Microsoft',
+          href: 'https://learn.microsoft.com/en-us/users/yassernamez-5125/credentials/89DA6A623D960E54?ref=https%3A%2F%2Fwww.linkedin.com%2F',
+        },
+        {
+          label: 'Cloud Security Foundations · AWS',
+          href: 'https://www.credly.com/badges/04b258b8-906d-4d4d-82e7-35c9d3c13473/linked_in_profile',
+        },
+        {
+          label: 'LangGraph · LangChain',
+          href: 'https://academy.langchain.com/certificates/bghvwch0c4',
+        },
+        {
+          label: 'MCP Advanced Topics · Anthropic',
+          href: 'https://verify.skilljar.com/c/etqnv52typk7',
+        },
+      ],
+    },
+  ],
+  right: [
+    {
+      id: 'experience',
+      title: 'Experience',
+      nodes: [
+        {
+          label: 'Software Engineer Intern · INEOS Cyberdefense (2025)',
+          href: 'https://www.cyberforces.net/',
+        },
+        {
+          label: 'Full Stack Developer Intern · Union Concept (2025)',
+          href: 'https://unionconcept.ma',
+        },
+        {
+          label: 'Machine Learning Engineer Intern · CHU Mohammed VI (2024)',
+          href: 'http://www.chuoujda.ma/',
+        },
+        { label: 'Software Engineer Intern · AgilOrg (2023)', href: 'https://agilorg.com' },
+      ],
+    },
+    {
+      id: 'projects',
+      title: 'Projects',
+      nodes: projects.map(({ title, github }) => ({ label: title, href: github })),
+    },
+    {
+      id: 'community',
+      title: 'Community & events',
+      nodes: [
+        { label: 'ENSET Challenge · AI/ML Tech Lead & CTF developer' },
+        { label: 'GDG on Campus · AI/ML Tech Lead' },
+        { label: 'N7 Geeks · Core team (2024–2025)' },
+      ],
+    },
+  ],
+};
 
 const StyledPage = styled.main`
   width: 100%;
@@ -183,6 +265,166 @@ const StyledPage = styled.main`
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
     border-bottom: 1px solid var(--border);
+  }
+
+  .mindmap {
+    padding: 76px 48px;
+    border-bottom: 1px solid var(--border);
+
+    .map-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 38px;
+    }
+
+    .map-eyebrow,
+    .map-hub-label,
+    .map-branch-index {
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(36px, 4vw, 48px);
+      font-weight: 400;
+    }
+
+    .map-hint {
+      max-width: 210px;
+      margin: 0;
+      color: var(--dark-slate);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .map-canvas {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    .map-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .map-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 620px;
+      padding: 20px 14px;
+      border: 1px solid var(--green);
+      border-radius: var(--border-radius);
+      background: var(--dark-navy);
+      text-align: center;
+
+      img {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 20px;
+        border: 2px solid var(--green);
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      h3 {
+        margin: 8px 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      p {
+        max-width: 150px;
+        margin: 0;
+        color: var(--light-slate);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+    }
+
+    .map-branch {
+      position: relative;
+      z-index: 1;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--border-radius);
+      background: var(--navy);
+
+      &:after,
+      &:before {
+        position: absolute;
+        top: 50%;
+        width: 25px;
+        border-top: 1px solid var(--green);
+        content: '';
+        opacity: 0.65;
+      }
+
+      h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0 0 10px;
+        color: var(--lightest-slate);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+      }
+    }
+
+    .map-left .map-branch:after {
+      right: -25px;
+    }
+
+    .map-right .map-branch:before {
+      left: -25px;
+    }
+
+    .map-nodes {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        min-width: 0;
+        padding: 7px 8px;
+        border: 1px solid rgba(217, 217, 217, 0.12);
+        border-radius: 6px;
+        background: var(--light-navy);
+        color: var(--light-slate);
+        font-size: 11px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--green-secondary);
+        }
+      }
+    }
   }
 
   .hero-copy {
@@ -626,6 +868,11 @@ const StyledPage = styled.main`
       padding-right: 36px;
     }
 
+    .mindmap {
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
     .thesis,
     .trajectory,
     .work,
@@ -633,6 +880,35 @@ const StyledPage = styled.main`
     .now {
       padding-left: 36px;
       padding-right: 36px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .mindmap {
+      .map-canvas {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .map-side {
+        display: contents;
+      }
+
+      .map-hub {
+        order: -1;
+        min-height: 0;
+        margin-bottom: 4px;
+      }
+
+      .map-branch {
+        width: 100%;
+
+        &:before,
+        &:after {
+          display: none;
+        }
+      }
     }
   }
 
@@ -668,6 +944,20 @@ const StyledPage = styled.main`
 
     .portrait-panel {
       min-height: 440px;
+    }
+
+    .mindmap {
+      padding: 64px 24px;
+
+      .map-heading {
+        align-items: start;
+        flex-direction: column;
+        margin-bottom: 28px;
+      }
+
+      .map-hint {
+        text-align: left;
+      }
     }
 
     .thesis {
@@ -740,7 +1030,7 @@ const StyledPage = styled.main`
 `;
 
 const HyperdocPage = ({ location }) => {
-  const [activeSection, setActiveSection] = useState('thesis');
+  const [activeSection, setActiveSection] = useState('map');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -832,6 +1122,78 @@ const HyperdocPage = ({ location }) => {
                 </div>
               </div>
             </header>
+
+            <section className="mindmap" id="map" aria-labelledby="map-title">
+              <div className="map-heading">
+                <div>
+                  <span className="map-eyebrow">A connected profile</span>
+                  <h2 id="map-title">Yasser, at a glance</h2>
+                </div>
+                <p className="map-hint">
+                  Follow a branch to explore a project or credential.
+                </p>
+              </div>
+
+              <div
+                className="map-canvas"
+                role="group"
+                aria-label="Mind map of Yasser Namez's education, skills, credentials, experience, projects, and community">
+                <div className="map-side map-left">
+                  {mindMapBranches.left.map((branch, index) => (
+                    <article className="map-branch" key={branch.id}>
+                      <h3>
+                        <span className="map-branch-index">0{index + 1}</span>
+                        {branch.title}
+                      </h3>
+                      <ul className="map-nodes">
+                        {branch.nodes.map(node => (
+                          <li key={node.label}>
+                            {node.href ? (
+                              <a href={node.href} target="_blank" rel="noopener noreferrer">
+                                {node.label}
+                              </a>
+                            ) : (
+                              node.label
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="map-hub">
+                  <img src={portrait} alt="" />
+                  <span className="map-hub-label">Profile / Morocco</span>
+                  <h3>Yasser Namez</h3>
+                  <p>Software Engineering student · AI, software & community</p>
+                </div>
+
+                <div className="map-side map-right">
+                  {mindMapBranches.right.map((branch, index) => (
+                    <article className="map-branch" key={branch.id}>
+                      <h3>
+                        <span className="map-branch-index">0{index + 4}</span>
+                        {branch.title}
+                      </h3>
+                      <ul className="map-nodes">
+                        {branch.nodes.map(node => (
+                          <li key={node.label}>
+                            {node.href ? (
+                              <a href={node.href} target="_blank" rel="noopener noreferrer">
+                                {node.label}
+                              </a>
+                            ) : (
+                              node.label
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
 
             <section className="thesis" id="thesis">
               <div className="section-label">Core thesis</div>
