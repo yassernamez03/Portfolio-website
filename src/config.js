@@ -30,6 +30,10 @@ module.exports = {
 
   navLinks: [
     {
+      name: 'Hyperdoc',
+      url: '/hyperdoc',
+    },
+    {
       name: 'Work',
       url: '/#projects',
     },
