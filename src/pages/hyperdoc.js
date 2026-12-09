@@ -77,8 +77,8 @@ const StyledPage = styled.main`
   max-width: none;
   min-height: 100vh;
   padding: 0;
-  background: #f1efe8;
-  color: #17211e;
+  background: var(--navy);
+  color: var(--lightest-slate);
   font-family: var(--font-sans);
 
   a {
@@ -93,13 +93,11 @@ const StyledPage = styled.main`
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: #17211e;
+    color: var(--green);
     font-family: var(--font-mono);
     font-size: 12px;
     text-decoration: none;
     letter-spacing: 0.04em;
-    mix-blend-mode: multiply;
-
     &:before {
       content: '←';
       font-size: 16px;
@@ -114,7 +112,7 @@ const StyledPage = styled.main`
 
   .rail {
     position: relative;
-    border-right: 1px solid rgba(23, 33, 30, 0.16);
+    border-right: 1px solid var(--border);
 
     nav {
       position: sticky;
@@ -141,7 +139,7 @@ const StyledPage = styled.main`
       display: flex;
       align-items: center;
       gap: 9px;
-      color: rgba(23, 33, 30, 0.48);
+      color: var(--dark-slate);
       font-family: var(--font-mono);
       font-size: 11px;
       text-decoration: none;
@@ -158,11 +156,11 @@ const StyledPage = styled.main`
       }
 
       &.active {
-        color: #17211e;
+        color: var(--lightest-slate);
 
         &:before {
           width: 26px;
-          background: #cf553f;
+          background: var(--green);
         }
       }
     }
@@ -170,7 +168,7 @@ const StyledPage = styled.main`
     .edition {
       font-family: var(--font-mono);
       font-size: 10px;
-      color: rgba(23, 33, 30, 0.48);
+      color: var(--dark-slate);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -184,7 +182,7 @@ const StyledPage = styled.main`
     min-height: 680px;
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-    border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+    border-bottom: 1px solid var(--border);
   }
 
   .hero-copy {
@@ -201,21 +199,21 @@ const StyledPage = styled.main`
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.13em;
-      color: rgba(23, 33, 30, 0.62);
+      color: var(--light-slate);
 
       &:before {
         content: '';
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #cf553f;
+        background: var(--green);
       }
     }
 
     h1 {
       max-width: 760px;
       margin: 56px 0 28px;
-      color: #17211e;
+      color: var(--lightest-slate);
       font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(66px, 8vw, 126px);
       font-weight: 400;
@@ -224,7 +222,7 @@ const StyledPage = styled.main`
 
       em {
         display: block;
-        color: #cf553f;
+        color: var(--green);
         font-weight: 400;
       }
     }
@@ -235,7 +233,7 @@ const StyledPage = styled.main`
       font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(20px, 2vw, 28px);
       line-height: 1.28;
-      color: rgba(23, 33, 30, 0.78);
+      color: var(--light-slate);
     }
   }
 
@@ -243,7 +241,7 @@ const StyledPage = styled.main`
     position: relative;
     min-height: 680px;
     overflow: hidden;
-    background: #20362f;
+    background: var(--light-navy);
 
     img {
       width: 100%;
@@ -258,8 +256,8 @@ const StyledPage = styled.main`
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(207, 85, 63, 0.06), rgba(23, 33, 30, 0.2)),
-        repeating-linear-gradient(90deg, transparent 0 15px, rgba(241, 239, 232, 0.04) 15px 16px);
+        linear-gradient(180deg, rgba(91, 192, 190, 0.06), rgba(5, 31, 32, 0.2)),
+        repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, 0.04) 15px 16px);
       mix-blend-mode: multiply;
       pointer-events: none;
     }
@@ -271,8 +269,8 @@ const StyledPage = styled.main`
       z-index: 2;
       width: 150px;
       padding: 12px;
-      background: #f1efe8;
-      color: #17211e;
+      background: var(--dark-navy);
+      color: var(--lightest-slate);
       font-family: var(--font-mono);
       font-size: 9px;
       line-height: 1.5;
@@ -286,21 +284,21 @@ const StyledPage = styled.main`
     grid-template-columns: 180px 1fr;
     gap: 40px;
     padding: 82px 48px 96px;
-    border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+    border-bottom: 1px solid var(--border);
 
     .section-label {
       font-family: var(--font-mono);
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #cf553f;
+      color: var(--green);
       padding-top: 8px;
     }
 
     h2 {
       max-width: 760px;
       margin: 0;
-      color: #17211e;
+      color: var(--lightest-slate);
       font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(38px, 5vw, 68px);
       font-weight: 400;
@@ -308,7 +306,7 @@ const StyledPage = styled.main`
       letter-spacing: -0.035em;
 
       span {
-        color: #cf553f;
+        color: var(--green);
         font-style: italic;
       }
     }
@@ -320,7 +318,7 @@ const StyledPage = styled.main`
       gap: 24px;
       margin-top: 18px;
       padding-top: 24px;
-      border-top: 1px solid rgba(23, 33, 30, 0.16);
+      border-top: 1px solid var(--border);
 
       strong {
         display: block;
@@ -332,7 +330,7 @@ const StyledPage = styled.main`
       }
 
       span {
-        color: rgba(23, 33, 30, 0.68);
+        color: var(--light-slate);
         font-size: 13px;
         line-height: 1.55;
       }
@@ -341,7 +339,7 @@ const StyledPage = styled.main`
 
   .trajectory {
     padding: 84px 48px;
-    border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+    border-bottom: 1px solid var(--border);
 
     .section-heading {
       display: flex;
@@ -361,20 +359,20 @@ const StyledPage = styled.main`
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: rgba(23, 33, 30, 0.48);
+        color: var(--dark-slate);
       }
     }
 
     .timeline {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(23, 33, 30, 0.18);
+      border-top: 1px solid var(--border);
     }
 
     article {
       min-height: 280px;
       padding: 20px 28px 20px 0;
-      border-right: 1px solid rgba(23, 33, 30, 0.18);
+      border-right: 1px solid var(--border);
 
       & + article {
         padding-left: 28px;
@@ -387,7 +385,7 @@ const StyledPage = styled.main`
       .date {
         display: inline-block;
         margin-bottom: 52px;
-        color: #cf553f;
+        color: var(--green);
         font-family: var(--font-mono);
         font-size: 12px;
       }
@@ -399,7 +397,7 @@ const StyledPage = styled.main`
         font-size: 9px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: rgba(23, 33, 30, 0.48);
+        color: var(--dark-slate);
       }
 
       h3 {
@@ -413,7 +411,7 @@ const StyledPage = styled.main`
 
       p {
         margin: 0;
-        color: rgba(23, 33, 30, 0.68);
+        color: var(--light-slate);
         font-size: 13px;
         line-height: 1.65;
       }
@@ -422,7 +420,7 @@ const StyledPage = styled.main`
 
   .work {
     padding: 84px 48px 96px;
-    border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+    border-bottom: 1px solid var(--border);
 
     .section-heading {
       margin-bottom: 36px;
@@ -436,7 +434,7 @@ const StyledPage = styled.main`
     }
 
     .project-list {
-      border-top: 1px solid rgba(23, 33, 30, 0.18);
+      border-top: 1px solid var(--border);
     }
 
     article {
@@ -446,7 +444,7 @@ const StyledPage = styled.main`
       align-items: start;
       min-height: 142px;
       padding: 24px 0;
-      border-bottom: 1px solid rgba(23, 33, 30, 0.18);
+      border-bottom: 1px solid var(--border);
 
       .number,
       .year {
@@ -454,7 +452,7 @@ const StyledPage = styled.main`
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: rgba(23, 33, 30, 0.48);
+        color: var(--dark-slate);
       }
 
       h3 {
@@ -467,7 +465,7 @@ const StyledPage = styled.main`
       p {
         max-width: 620px;
         margin: 0;
-        color: rgba(23, 33, 30, 0.68);
+        color: var(--light-slate);
         font-size: 13px;
         line-height: 1.55;
       }
@@ -475,7 +473,7 @@ const StyledPage = styled.main`
       .type {
         display: block;
         margin-bottom: 14px;
-        color: #cf553f;
+        color: var(--green);
         font-family: var(--font-mono);
         font-size: 9px;
         text-transform: uppercase;
@@ -488,7 +486,7 @@ const StyledPage = styled.main`
     display: grid;
     grid-template-columns: 1fr 1fr;
     min-height: 480px;
-    border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+    border-bottom: 1px solid var(--border);
 
     .practice-copy {
       padding: 74px 48px;
@@ -504,7 +502,7 @@ const StyledPage = styled.main`
         margin: 0;
         padding: 0;
         list-style: none;
-        border-top: 1px solid rgba(23, 33, 30, 0.16);
+        border-top: 1px solid var(--border);
       }
 
       li {
@@ -512,12 +510,12 @@ const StyledPage = styled.main`
         grid-template-columns: 34px 1fr;
         gap: 10px;
         padding: 17px 0;
-        border-bottom: 1px solid rgba(23, 33, 30, 0.16);
+        border-bottom: 1px solid var(--border);
         font-family: Georgia, 'Times New Roman', serif;
         font-size: 20px;
 
         span {
-          color: #cf553f;
+          color: var(--green);
           font-family: var(--font-mono);
           font-size: 10px;
         }
@@ -527,9 +525,9 @@ const StyledPage = styled.main`
     .stack {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-left: 1px solid rgba(23, 33, 30, 0.16);
-      background: #20362f;
-      color: #f1efe8;
+      border-left: 1px solid var(--border);
+      background: var(--light-navy);
+      color: var(--lightest-slate);
 
       div {
         display: flex;
@@ -537,8 +535,8 @@ const StyledPage = styled.main`
         justify-content: space-between;
         min-height: 240px;
         padding: 28px;
-        border-right: 1px solid rgba(241, 239, 232, 0.12);
-        border-bottom: 1px solid rgba(241, 239, 232, 0.12);
+        border-right: 1px solid rgba(217, 217, 217, 0.12);
+        border-bottom: 1px solid rgba(217, 217, 217, 0.12);
 
         &:nth-child(2n) {
           border-right: 0;
@@ -549,7 +547,7 @@ const StyledPage = styled.main`
           font-size: 9px;
           text-transform: uppercase;
           letter-spacing: 0.1em;
-          color: #b8c6bd;
+          color: var(--light-slate);
         }
 
         strong {
@@ -568,8 +566,8 @@ const StyledPage = styled.main`
     grid-template-columns: 1fr 1fr;
     align-items: end;
     padding: 72px 48px 58px;
-    background: #cf553f;
-    color: #17211e;
+    background: var(--green);
+    color: var(--dark-navy);
 
     h2 {
       max-width: 650px;
@@ -599,10 +597,10 @@ const StyledPage = styled.main`
         min-height: 42px;
         margin-right: 8px;
         padding: 0 16px;
-        border: 1px solid #17211e;
+        border: 1px solid var(--dark-navy);
         border-radius: 0;
         background: transparent;
-        color: #17211e;
+        color: var(--dark-navy);
         font-family: var(--font-mono);
         font-size: 10px;
         text-decoration: none;
@@ -611,8 +609,8 @@ const StyledPage = styled.main`
         cursor: pointer;
 
         &:hover {
-          background: #17211e;
-          color: #f1efe8;
+          background: var(--dark-navy);
+          color: var(--lightest-slate);
         }
       }
     }
@@ -643,7 +641,7 @@ const StyledPage = styled.main`
       top: 18px;
       left: 18px;
       padding: 7px 9px;
-      background: rgba(241, 239, 232, 0.86);
+      background: var(--surface);
     }
 
     .document {
@@ -697,7 +695,7 @@ const StyledPage = styled.main`
       min-height: 220px;
       padding: 24px 0;
       border-right: 0;
-      border-bottom: 1px solid rgba(23, 33, 30, 0.18);
+      border-bottom: 1px solid var(--border);
 
       .date {
         margin-bottom: 34px;
