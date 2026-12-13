@@ -3,82 +3,76 @@ import styled, { ThemeProvider } from 'styled-components';
 import { Head } from '@components';
 import { GlobalStyle, theme } from '@styles';
 
+const ROLE_URL = 'https://deepleaf.org/en/careers/fullstack-ai-engineering-intern';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/yasser-namez/';
 const branches = [
-  ['ai', '01', 'AI systems', 'Retrieval · agents · evaluation'],
-  ['software', '02', 'Software', 'Services · products · data'],
-  ['experience', '03', 'Experience', 'Engineering in practice'],
-  ['writing', '04', 'Writing', 'Ideas in public'],
-  ['resumes', '05', 'Resumes', 'Two ways to read my work'],
+  { id: 'role', title: 'The announcement', hint: 'One real internship' },
+  { id: 'documents', title: 'Application documents', hint: 'Resume + letter' },
+  { id: 'linkedin', title: 'LinkedIn review', hint: 'Profile checklist' },
+  { id: 'portfolio', title: 'Portfolio evidence', hint: 'Projects + writing' },
+  { id: 'videos', title: 'Three videos', hint: 'Recording placeholders' },
 ];
-const ai = [
-  [
-    'Agentic RAG Documentation Platform',
-    'A source-grounded knowledge platform for technical documents. I built PDF ingestion, retrieval with PostgreSQL and pgvector, source attribution, and role-aware access.',
-    'Next.js · TypeScript · PostgreSQL · pgvector · OpenAI',
-    'https://github.com/yassernamez03/Agentic-RAG-Documentation-Platform',
-  ],
-  [
-    'Intelligent Job Application Assistant',
-    'A multi-service prototype for job discovery, application preparation, and interview practice, with human-reviewed resume tailoring and agent workflows.',
-    'Next.js · FastAPI · PostgreSQL · Redis · LangGraph',
-    'https://github.com/yassernamez03/Intelligent-job-application-Assistant',
-  ],
+const roleMatches = [
+  ['FastAPI and clear APIs', 'Elavi and INEOS internships'],
+  ['Next.js, React and TypeScript', 'Agentic RAG platform and job assistant'],
+  ['LangGraph, RAG and evaluation', 'Elavi prototype and two AI projects'],
+  ['Docker and cloud delivery', 'Job assistant infrastructure; AWS experience'],
+  ['Testing and product quality', 'Evaluation and review experience; test coverage to strengthen'],
 ];
-const software = [
-  [
-    'Enterprise Operations Platform',
-    'A full-stack operations prototype across sales, HR, tasks, and collaboration. I developed Spring Boot APIs, authentication, real-time communication, and React features.',
-    'Java · Spring Boot · React · PostgreSQL · WebSocket',
-    'https://github.com/yassernamez03/Enterprise-Resource-Planning-Spring-Boot-Application',
-  ],
-  [
-    'Engineering toolkit',
-    'Java, Python, TypeScript, Spring Boot, FastAPI, Next.js, React, PostgreSQL, Redis, Docker, and AWS.',
-  ],
-];
-const experience = [
-  [
-    'Elavi',
-    'Built a financial analysis prototype with FastAPI and LangGraph, combining structured tools, document retrieval, evaluation, and human review.',
-    '2026 / Software & AI Engineer Intern',
-  ],
-  [
-    'INEOS Cyberdefense',
-    'Worked on a FastAPI platform for normalized security findings and AI-assisted analysis and reporting.',
-    '2025 / Software & AI Engineer Intern',
-  ],
-  [
-    'Union Concept',
-    'Built Spring Boot and React features for business workflows, REST APIs, authentication, and real-time updates.',
-    '2025 / Full Stack Developer Intern',
-  ],
+const projects = [
+  {
+    title: 'Agentic RAG Documentation Platform',
+    description:
+      'A Next.js and TypeScript prototype for PDF ingestion, PostgreSQL/pgvector retrieval, tool use and source-grounded answers.',
+    href: 'https://github.com/yassernamez03/Agentic-RAG-Documentation-Platform',
+    relation: 'Next.js / retrieval / evidence',
+  },
+  {
+    title: 'Intelligent Job Application Assistant',
+    description:
+      'A full-stack prototype connecting a Next.js interface to FastAPI services, LangGraph workflows, PostgreSQL and Redis.',
+    href: 'https://github.com/yassernamez03/Intelligent-job-application-Assistant',
+    relation: 'FastAPI / agents / delivery',
+  },
+  {
+    title: 'Enterprise Operations Platform',
+    description:
+      'A Spring Boot and React prototype with REST APIs, authentication, PostgreSQL data models and real-time features.',
+    href: 'https://github.com/yassernamez03/Enterprise-Resource-Planning-Spring-Boot-Application',
+    relation: 'Software engineering / APIs',
+  },
 ];
 const posts = [
-  {
-    title: 'U-Net: A Deep Learning Approach to Diabetic Retinopathy Detection',
-    subtitle: 'Exploring medical image segmentation and deep learning.',
-    link: 'https://medium.com/@yasser.namez/u-net-a-deep-learning-approach-to-diabetic-retinopathy-detection-95a7d14a5b6f',
-  },
-  {
-    title: 'Breaking ANDRÓG-X: An Adversarial Prompt Engineering CTF Challenge',
-    subtitle: 'A practical look at prompt injection and model behavior.',
-    link: 'https://medium.com/@yasser.namez/breaking-andr%C3%B3g-x-an-adversarial-prompt-engineering-ctf-challenge-a451a4278026',
-  },
-  {
-    title: 'The Politest Vulnerability in AI',
-    subtitle: 'A reflection on how conversational behavior can become an attack surface.',
-    link: 'https://medium.com/@yasser.namez/the-politest-vulnerability-in-ai-8408dcd89ec4',
-  },
+  [
+    'U-Net: A Deep Learning Approach to Diabetic Retinopathy Detection',
+    'https://medium.com/@yasser.namez/u-net-a-deep-learning-approach-to-diabetic-retinopathy-detection-95a7d14a5b6f',
+  ],
+  [
+    'Breaking ANDRÓG-X: An Adversarial Prompt Engineering CTF Challenge',
+    'https://medium.com/@yasser.namez/breaking-andr%C3%B3g-x-an-adversarial-prompt-engineering-ctf-challenge-a451a4278026',
+  ],
+  [
+    'The Politest Vulnerability in AI',
+    'https://medium.com/@yasser.namez/the-politest-vulnerability-in-ai-8408dcd89ec4',
+  ],
+];
+const linkedinChecks = [
+  'Headline names the software and AI direction clearly.',
+  'About section explains the work with concrete evidence.',
+  'Internships and dates agree with the tailored resumes.',
+  'Featured section links to the strongest relevant projects.',
+  'Skills and contact details are accurate and easy to find.',
+  'Portfolio, GitHub and LinkedIn link back to one another.',
 ];
 
 const Page = styled.main`
   --ground: #353535;
   --surface: #2d2d2d;
   --blue: #284b63;
-  --line: rgba(190, 227, 227, 0.2);
+  --line: rgba(190, 227, 227, 0.22);
   --accent: #5bc0be;
   --ink: #f2f5f5;
-  --muted: #b9c5c7;
+  --muted: #c6d0d0;
   min-height: 100vh;
   max-width: none;
   margin: 0;
@@ -86,6 +80,7 @@ const Page = styled.main`
   background: var(--ground);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 16px;
   * {
     box-sizing: border-box;
   }
@@ -97,95 +92,98 @@ const Page = styled.main`
     font: inherit;
   }
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  input:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
   .shell {
-    width: min(100% - 80px, 1500px);
+    width: min(100% - 64px, 1440px);
     margin: auto;
   }
   .topbar {
     border-bottom: 1px solid var(--line);
   }
   .topbar .shell {
-    min-height: 76px;
+    min-height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
   }
   .wordmark {
-    font: 600 14px var(--font-mono);
+    font: 600 15px var(--font-mono);
   }
-  .wordmark span,
-  .eyebrow,
-  .toplink:hover {
+  .wordmark span {
     color: var(--accent);
   }
   .toplink {
     color: var(--muted);
-    font: 12px var(--font-mono);
+    font: 13px var(--font-mono);
+  }
+  .toplink:hover {
+    color: var(--accent);
   }
   .intro {
-    padding: clamp(38px, 5vw, 78px) 0 30px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    padding: clamp(42px, 5vw, 72px) 0 30px;
+    display: flex;
     align-items: end;
-    gap: 30px;
+    justify-content: space-between;
+    gap: 40px;
   }
   .eyebrow,
   .map-top,
-  .branch-number,
-  .branch-clue,
-  .panel-overline,
-  .item-meta,
+  .branch-hint,
+  .overline,
+  .meta,
   .text-link,
-  .footer {
+  .footer,
+  .small-note,
+  .video-label {
     font-family: var(--font-mono);
   }
   .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.09em;
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin: 0 0 16px;
+    margin: 0 0 18px;
   }
   h1 {
     color: var(--ink);
-    font-size: clamp(42px, 5vw, 78px);
-    letter-spacing: -0.065em;
+    font-size: clamp(40px, 5vw, 74px);
     line-height: 1;
+    letter-spacing: -0.06em;
     margin: 0;
   }
-  .intro p:last-child {
+  .intro-copy {
+    max-width: 470px;
     color: var(--muted);
-    font-size: clamp(14px, 1.3vw, 17px);
+    font-size: 17px;
     line-height: 1.6;
-    max-width: 520px;
     margin: 0;
   }
   .workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.82fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(370px, 0.9fr);
     border: 1px solid var(--line);
-    min-height: 590px;
+    min-height: 650px;
   }
   .map {
-    position: relative;
-    padding: 27px;
+    min-width: 0;
+    padding: 28px;
     border-right: 1px solid var(--line);
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 48%, rgba(91, 192, 190, 0.08), transparent 38%),
+    background: radial-gradient(circle at 50% 46%, rgba(91, 192, 190, 0.085), transparent 39%),
       var(--surface);
   }
   .map-top {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: 16px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
   }
   .map-top strong {
     color: var(--accent);
@@ -193,7 +191,7 @@ const Page = styled.main`
   }
   .map-field {
     position: relative;
-    height: 494px;
+    height: 550px;
   }
   .spokes {
     position: absolute;
@@ -203,51 +201,57 @@ const Page = styled.main`
     pointer-events: none;
   }
   .spokes line {
-    stroke: rgba(91, 192, 190, 0.35);
+    stroke: rgba(91, 192, 190, 0.4);
     stroke-width: 1;
     stroke-dasharray: 4 6;
   }
-  .center {
+  .home-node {
     position: absolute;
     left: 50%;
-    top: 49%;
+    top: 47%;
     transform: translate(-50%, -50%);
-    width: min(30%, 190px);
+    z-index: 1;
+    width: min(31%, 190px);
     aspect-ratio: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
+    justify-content: center;
     border: 1px solid var(--accent);
     border-radius: 50%;
     background: var(--ground);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
     box-shadow: 0 0 0 12px rgba(91, 192, 190, 0.035);
-    z-index: 1;
   }
-  .center strong {
-    font-size: clamp(17px, 2.1vw, 28px);
-    letter-spacing: -0.055em;
+  .home-node:hover,
+  .home-node[aria-pressed='true'] {
+    background: var(--blue);
+  }
+  .home-node strong {
+    font-size: clamp(19px, 2vw, 28px);
+    letter-spacing: -0.045em;
     line-height: 1.1;
   }
-  .center span {
+  .home-node span {
     color: var(--accent);
-    font: 10px var(--font-mono);
+    font: 12px var(--font-mono);
     margin-top: 10px;
   }
   .branch {
     position: absolute;
     z-index: 2;
-    width: 29%;
-    min-height: 92px;
-    padding: 13px 15px;
+    width: 31%;
+    min-height: 102px;
+    padding: 16px;
     text-align: left;
-    background: var(--ground);
-    color: var(--ink);
     border: 1px solid var(--line);
     border-radius: 2px;
+    background: var(--ground);
+    color: var(--ink);
     cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
   }
   .branch:hover,
   .branch[aria-pressed='true'] {
@@ -255,136 +259,246 @@ const Page = styled.main`
     background: var(--blue);
     transform: translateY(-3px);
   }
-  .branch[aria-pressed='true']::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    right: 12px;
-    top: 13px;
-    background: var(--accent);
-  }
-  .branch-number {
-    display: block;
-    color: var(--accent);
-    font-size: 10px;
-    margin-bottom: 7px;
-  }
   .branch-title {
     display: block;
-    font-size: clamp(15px, 1.35vw, 20px);
+    font-size: clamp(16px, 1.4vw, 20px);
     font-weight: 600;
-    letter-spacing: -0.03em;
     line-height: 1.2;
+    letter-spacing: -0.025em;
   }
-  .branch-clue {
+  .branch-hint {
     display: block;
+    margin-top: 10px;
     color: var(--muted);
-    font-size: 9px;
-    margin-top: 7px;
-    line-height: 1.3;
+    font-size: 11px;
+    line-height: 1.4;
   }
-  .branch-ai {
-    left: 4%;
-    top: 12%;
+  .branch-role {
+    left: 2%;
+    top: 10%;
   }
-  .branch-software {
-    right: 4%;
-    top: 12%;
+  .branch-documents {
+    right: 2%;
+    top: 10%;
   }
-  .branch-experience {
-    left: 1%;
-    top: 66%;
+  .branch-linkedin {
+    left: 0;
+    top: 62%;
   }
-  .branch-writing {
-    right: 1%;
-    top: 66%;
+  .branch-portfolio {
+    right: 0;
+    top: 62%;
   }
-  .branch-resumes {
+  .branch-videos {
     left: 50%;
-    top: 79%;
+    top: 78%;
     transform: translateX(-50%);
   }
-  .branch-resumes:hover,
-  .branch-resumes[aria-pressed='true'] {
+  .branch-videos:hover,
+  .branch-videos[aria-pressed='true'] {
     transform: translate(-50%, -3px);
   }
   .panel {
     min-width: 0;
-    padding: clamp(25px, 3vw, 48px);
+    padding: clamp(28px, 3.1vw, 50px);
     background: var(--ground);
+    scroll-margin-top: 20px;
   }
-  .panel-overline {
+  .overline {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
     text-transform: uppercase;
+    letter-spacing: 0.07em;
   }
   .panel h2 {
-    font-size: clamp(28px, 2.8vw, 43px);
-    line-height: 1.1;
-    letter-spacing: -0.05em;
-    margin: 24px 0 13px;
     color: var(--ink);
+    font-size: clamp(29px, 3vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin: 24px 0 16px;
   }
-  .panel-intro {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.65;
-    margin: 0 0 25px;
-  }
-  .item {
-    border-top: 1px solid var(--line);
-    padding: 19px 0;
-  }
-  .item h3 {
+  .panel h3 {
     color: var(--ink);
-    font-size: 18px;
-    letter-spacing: -0.03em;
+    font-size: 19px;
     line-height: 1.3;
     margin: 0 0 8px;
   }
-  .item p {
+  .panel p,
+  .panel li {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.6;
+  }
+  .panel .lead {
+    font-size: 17px;
+    margin: 0 0 24px;
+  }
+  .small-note {
+    font-size: 12px !important;
+    color: var(--muted) !important;
+  }
+  .meta {
+    color: var(--accent) !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  .item {
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .item p {
     margin: 0 0 10px;
   }
-  .item-meta {
-    color: var(--accent) !important;
-    font-size: 10px !important;
-  }
   .text-link {
-    color: var(--accent);
-    font-size: 11px;
     display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
     border-bottom: 1px solid currentColor;
-    padding-bottom: 3px;
+    padding-bottom: 4px;
   }
   .text-link:hover {
     color: var(--ink);
   }
-  .resume-row {
+  .video-placeholder {
+    min-height: 230px;
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    margin: 18px 0 20px;
+    border: 1px dashed rgba(91, 192, 190, 0.6);
+    background: var(--surface);
+    text-align: center;
+  }
+  .video-label {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .video-placeholder strong {
+    font-size: clamp(20px, 2vw, 28px);
+    margin: 12px 0 4px;
+  }
+  .video-placeholder p {
+    max-width: 390px;
+    margin: 0;
+    font-size: 14px;
+  }
+  .path {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .path button {
+    padding: 13px;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .path button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .role-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .role-facts div {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .role-facts strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .match-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .match-list li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding: 13px 0;
+    font-size: 13px;
+  }
+  .match-list strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .match-list span {
+    color: var(--muted);
+  }
+  .doc-row {
+    display: flex;
     justify-content: space-between;
+    align-items: start;
     gap: 20px;
   }
-  .resume-row .text-link {
+  .doc-row .text-link {
     flex: none;
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+  }
+  .checklist li {
+    border-top: 1px solid var(--line);
+    padding: 13px 0;
+  }
+  .checklist label {
+    display: flex;
+    gap: 13px;
+    align-items: start;
+    cursor: pointer;
+  }
+  .checklist input {
+    margin-top: 5px;
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .checklist span {
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .video-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .video-list .video-placeholder {
+    min-height: 135px;
+    margin: 0;
+  }
+  .video-list .video-placeholder strong {
+    font-size: 18px;
   }
   .footer {
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    padding: 18px 0 32px;
+    padding: 20px 0 34px;
     color: var(--muted);
-    font-size: 10px;
-    line-height: 1.5;
+    font-size: 12px;
   }
   .footer a:hover {
     color: var(--accent);
@@ -398,68 +512,113 @@ const Page = styled.main`
       border-bottom: 1px solid var(--line);
     }
     .map-field {
-      height: 490px;
+      height: 500px;
     }
   }
   @media (max-width: 620px) {
     .shell {
-      width: min(100% - 32px, 1500px);
+      width: min(100% - 32px, 1440px);
     }
     .topbar .shell {
       min-height: 60px;
     }
+    .toplink {
+      font-size: 11px;
+    }
     .intro {
       display: block;
-      padding: 40px 0 28px;
+      padding: 38px 0 25px;
     }
-    .intro p:last-child {
+    .intro-copy {
       margin-top: 18px;
+      font-size: 16px;
     }
     .map {
       padding: 18px;
+    }
+    .map-top {
+      font-size: 10px;
     }
     .map-field {
       height: auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
-    .spokes,
-    .center {
+    .spokes {
       display: none;
     }
+    .home-node,
     .branch,
-    .branch-ai,
-    .branch-software,
-    .branch-experience,
-    .branch-writing,
-    .branch-resumes {
+    .branch-role,
+    .branch-documents,
+    .branch-linkedin,
+    .branch-portfolio,
+    .branch-videos {
       position: relative;
       inset: auto;
-      width: auto;
-      min-height: 100px;
       transform: none;
+      width: auto;
+      min-height: 95px;
+      aspect-ratio: auto;
+      border-radius: 2px;
     }
-    .branch-resumes {
+    .home-node {
+      grid-column: 1/-1;
+      min-height: 72px;
+    }
+    .home-node strong {
+      font-size: 20px;
+    }
+    .home-node span {
+      margin-top: 3px;
+    }
+    .branch-videos {
       grid-column: 1/-1;
       min-height: 75px;
     }
     .branch:hover,
     .branch[aria-pressed='true'],
-    .branch-resumes:hover,
-    .branch-resumes[aria-pressed='true'] {
+    .branch-videos:hover,
+    .branch-videos[aria-pressed='true'] {
       transform: none;
     }
-    .branch-clue {
-      font-size: 8px;
+    .branch {
+      padding: 13px;
+    }
+    .branch-title {
+      font-size: 15px;
+    }
+    .branch-hint {
+      font-size: 10px;
+      margin-top: 7px;
     }
     .panel {
-      padding: 26px 21px;
+      padding: 26px 20px;
+    }
+    .panel .lead {
+      font-size: 16px;
+    }
+    .path {
+      grid-template-columns: 1fr;
+    }
+    .role-facts {
+      grid-template-columns: 1fr;
+    }
+    .match-list li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .doc-row {
+      display: block;
+    }
+    .doc-row .text-link {
+      margin-top: 4px;
     }
     .footer {
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -469,41 +628,69 @@ const Page = styled.main`
   }
 `;
 
-const Item = ({ title, description, meta, href, linkText = 'View project' }) => (
-  <article className="item">
-    <h3>{title}</h3>
-    <p>{description}</p>
-    {meta && <p className="item-meta">{meta}</p>}
-    {href && (
-      <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">
-        {linkText}
-      </a>
-    )}
-  </article>
+const VideoPlaceholder = ({ title, detail }) => (
+  <div className="video-placeholder" role="group" aria-label={title}>
+    <span className="video-label">Recording placeholder</span>
+    <strong>{title}</strong>
+    <p>{detail}</p>
+  </div>
+);
+
+const ExternalLink = ({ href, children }) => (
+  <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
 );
 
 const Hyperdoc = () => {
-  const [active, setActive] = useState('ai');
+  const [active, setActive] = useState('home');
+  const [reviewed, setReviewed] = useState({});
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.slice(1);
-      if (branches.some(branch => branch[0] === id)) setActive(id);
+      if (id === 'home' || branches.some(branch => branch.id === id)) setActive(id);
     };
     sync();
     window.addEventListener('hashchange', sync);
+    try {
+      const stored = window.localStorage.getItem('hyperdoc-linkedin-review-v1');
+      if (stored) setReviewed(JSON.parse(stored));
+    } catch (_) {
+      // The checklist still works when browser storage is unavailable.
+    }
     return () => window.removeEventListener('hashchange', sync);
   }, []);
   const select = id => {
     setActive(id);
     window.history.replaceState(null, '', `#${id}`);
+    if (window.matchMedia('(max-width: 1050px)').matches) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.requestAnimationFrame(() =>
+        document.getElementById('hyperdoc-detail')?.scrollIntoView({
+          behavior: reduced ? 'auto' : 'smooth',
+          block: 'start',
+        }),
+      );
+    }
   };
-  const current = branches.find(branch => branch[0] === active);
+  const toggleCheck = index => {
+    const next = { ...reviewed, [index]: !reviewed[index] };
+    setReviewed(next);
+    try {
+      window.localStorage.setItem('hyperdoc-linkedin-review-v1', JSON.stringify(next));
+    } catch (_) {
+      // Saving progress is optional.
+    }
+  };
+  const label = active === 'home' ? 'Home' : branches.find(branch => branch.id === active)?.title;
+  const count = linkedinChecks.filter((_, index) => reviewed[index]).length;
+
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
       <Head
-        title="Hyperdoc | Yasser Namez"
-        description="Explore Yasser Namez's AI engineering, software projects, experience, writing, and resumes in an interactive hyperdoc."
+        title="Application hyperdoc | Yasser Namez"
+        description="An interactive class hyperdoc linking a real AI engineering internship announcement, tailored documents, LinkedIn review, portfolio evidence and video placeholders."
       />
       <Page>
         <header className="topbar">
@@ -512,26 +699,26 @@ const Hyperdoc = () => {
               Yasser<span>.</span>Namez
             </a>
             <a className="toplink" href="/">
-              Back to portfolio
+              Portfolio home
             </a>
           </div>
         </header>
         <div className="shell">
           <section className="intro" aria-label="Introduction">
             <div>
-              <p className="eyebrow">An interactive hyperdoc / Software & AI</p>
-              <h1>Explore my work.</h1>
+              <p className="eyebrow">Class hyperdoc / Software + AI</p>
+              <h1>One role. One application.</h1>
             </div>
-            <p>
-              Start anywhere. Follow a branch to see the systems I build, the teams I have worked
-              with, what I write, and the resumes behind the work.
+            <p className="intro-copy">
+              Explore a real internship announcement, the documents tailored to it, and the work
+              that supports the application.
             </p>
           </section>
           <div className="workspace">
             <nav className="map" aria-label="Explore hyperdoc sections">
               <div className="map-top">
-                <span>Choose a branch</span>
-                <strong>05 connected paths</strong>
+                <span>Choose a path</span>
+                <strong>Application map</strong>
               </div>
               <div className="map-field">
                 <svg
@@ -539,167 +726,245 @@ const Hyperdoc = () => {
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
                   aria-hidden="true">
-                  <line x1="50" y1="49" x2="20" y2="22" />
-                  <line x1="50" y1="49" x2="80" y2="22" />
-                  <line x1="50" y1="49" x2="17" y2="75" />
-                  <line x1="50" y1="49" x2="83" y2="75" />
-                  <line x1="50" y1="49" x2="50" y2="85" />
+                  <line x1="50" y1="47" x2="20" y2="21" />
+                  <line x1="50" y1="47" x2="80" y2="21" />
+                  <line x1="50" y1="47" x2="17" y2="70" />
+                  <line x1="50" y1="47" x2="83" y2="70" />
+                  <line x1="50" y1="47" x2="50" y2="84" />
                 </svg>
-                <div className="center" aria-hidden="true">
+                <button
+                  className="home-node"
+                  type="button"
+                  aria-pressed={active === 'home'}
+                  aria-controls="hyperdoc-detail"
+                  onClick={() => select('home')}>
                   <strong>
-                    Yasser
+                    Start
                     <br />
-                    Namez
+                    here
                   </strong>
-                  <span>Software + AI</span>
-                </div>
-                {branches.map(([id, number, title, clue]) => (
+                  <span>Home / intro</span>
+                </button>
+                {branches.map(branch => (
                   <button
-                    key={id}
+                    key={branch.id}
                     type="button"
-                    className={`branch branch-${id}`}
-                    aria-pressed={active === id}
+                    className={`branch branch-${branch.id}`}
+                    aria-pressed={active === branch.id}
                     aria-controls="hyperdoc-detail"
-                    onClick={() => select(id)}>
-                    <span className="branch-number">{number} /</span>
-                    <span className="branch-title">{title}</span>
-                    <span className="branch-clue">{clue}</span>
+                    onClick={() => select(branch.id)}>
+                    <span className="branch-title">{branch.title}</span>
+                    <span className="branch-hint">{branch.hint}</span>
                   </button>
                 ))}
               </div>
             </nav>
             <section className="panel" id="hyperdoc-detail" aria-live="polite">
-              <div className="panel-overline">
-                <span>
-                  {current[1]} / {current[2]}
-                </span>
+              <div className="overline">
+                <span>{label}</span>
                 <span>Yasser Namez</span>
               </div>
-              {active === 'ai' && (
+              {active === 'home' && (
                 <>
-                  <h2>AI systems with useful outcomes.</h2>
-                  <p className="panel-intro">
-                    I connect models to real workflows through retrieval, data, evaluation, and
-                    human review.
+                  <h2>Follow the application.</h2>
+                  <p className="lead">
+                    This hyperdoc is a class exercise built around DeepLeaf's Full-Stack &amp; AI
+                    Engineering Intern announcement in Morocco.
                   </p>
-                  {ai.map(([title, description, meta, href]) => (
-                    <Item
-                      key={title}
-                      title={title}
-                      description={description}
-                      meta={meta}
-                      href={href}
-                    />
-                  ))}
+                  <VideoPlaceholder
+                    title="Introduction to this hyperdoc"
+                    detail="The presentation video will be embedded here after it is recorded."
+                  />
+                  <p className="small-note">
+                    The introduction is also the first of the three video slots. No recording is
+                    available yet.
+                  </p>
+                  <div className="path">
+                    <button type="button" onClick={() => select('role')}>
+                      Read the announcement
+                    </button>
+                    <button type="button" onClick={() => select('documents')}>
+                      Open tailored documents
+                    </button>
+                    <button type="button" onClick={() => select('portfolio')}>
+                      See the evidence
+                    </button>
+                  </div>
                 </>
               )}
-              {active === 'software' && (
+              {active === 'role' && (
                 <>
-                  <h2>Software that holds together.</h2>
-                  <p className="panel-intro">
-                    Backend services, product interfaces, and data models are the foundation of my
-                    AI work.
+                  <h2>The target role.</h2>
+                  <p className="lead">
+                    Full-Stack &amp; AI Engineering Intern at DeepLeaf, a Moroccan agritech company
+                    building agentic AI products.
                   </p>
-                  {software.map(([title, description, meta, href]) => (
-                    <Item
-                      key={title}
-                      title={title}
-                      description={description}
-                      meta={meta}
-                      href={href}
-                    />
-                  ))}
+                  <div className="role-facts">
+                    <div>
+                      <strong>Location</strong>Sidi Bennour, Morocco · in person
+                    </div>
+                    <div>
+                      <strong>Format</strong>Full-time internship · 6–9 months
+                    </div>
+                    <div>
+                      <strong>Source</strong>Official DeepLeaf careers page
+                    </div>
+                    <div>
+                      <strong>Checked</strong>13 December 2026
+                    </div>
+                  </div>
+                  <p>
+                    <ExternalLink href={ROLE_URL}>Read the original announcement</ExternalLink>
+                  </p>
+                  <h3>What the role asks for, and where I show it</h3>
+                  <ul className="match-list">
+                    {roleMatches.map(([need, evidence]) => (
+                      <li key={need}>
+                        <strong>{need}</strong>
+                        <span>{evidence}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="small-note">
+                    This is a concise, original summary of the posting. The source page has the full
+                    requirements and application details.
+                  </p>
                 </>
               )}
-              {active === 'experience' && (
+              {active === 'documents' && (
                 <>
-                  <h2>Work in context.</h2>
-                  <p className="panel-intro">
-                    Internships where I shipped software, integrated AI, and learned from real
-                    constraints.
+                  <h2>Tailored for this announcement.</h2>
+                  <p className="lead">
+                    Each document foregrounds the FastAPI, Next.js, LangGraph, retrieval and
+                    delivery experience relevant to DeepLeaf.
                   </p>
-                  {experience.map(([title, description, meta]) => (
-                    <Item key={title} title={title} description={description} meta={meta} />
-                  ))}
-                </>
-              )}
-              {active === 'writing' && (
-                <>
-                  <h2>Notes from the work.</h2>
-                  <p className="panel-intro">
-                    I write about applied AI, model behavior, and experiments that taught me
-                    something.
-                  </p>
-                  {posts.map(post => (
-                    <Item
-                      key={post.link}
-                      title={post.title}
-                      description={post.subtitle}
-                      meta={post.pubDate}
-                      href={post.link}
-                      linkText="Read article"
-                    />
-                  ))}
-                  <a
-                    className="text-link"
-                    href="https://medium.com/@yasser.namez"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    All writing on Medium
-                  </a>
-                </>
-              )}
-              {active === 'resumes' && (
-                <>
-                  <h2>Choose a resume.</h2>
-                  <p className="panel-intro">
-                    The same engineering direction in two formats, depending on how you want to read
-                    it.
-                  </p>
-                  <article className="item resume-row">
+                  <article className="item doc-row">
                     <div>
                       <h3>ATS-friendly resume</h3>
-                      <p>Text-first English PDF for application systems and quick scanning.</p>
+                      <p>
+                        Single-column, text-first PDF with role-matched experience and project
+                        evidence.
+                      </p>
                     </div>
-                    <a
-                      className="text-link"
-                      href="/software-ai-resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      Open PDF
-                    </a>
+                    <ExternalLink href="/deepleaf-ats-resume.pdf">Open PDF</ExternalLink>
                   </article>
-                  <article className="item resume-row">
+                  <article className="item doc-row">
                     <div>
-                      <h3>Visual resume with photo</h3>
-                      <p>English PDF with a portrait and a designed layout for direct sharing.</p>
+                      <h3>Human-readable resume with photo</h3>
+                      <p>
+                        A designed PDF for direct reading, with the same tailored evidence and a
+                        portrait.
+                      </p>
                     </div>
-                    <a
-                      className="text-link"
-                      href="/software-ai-photo-resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      Open PDF
-                    </a>
+                    <ExternalLink href="/deepleaf-photo-resume.pdf">Open PDF</ExternalLink>
                   </article>
-                  <a className="text-link" href="mailto:yasser.namez03@gmail.com">
-                    Get in touch
-                  </a>
+                  <article className="item doc-row">
+                    <div>
+                      <h3>Cover letter</h3>
+                      <p>
+                        A one-page letter connecting the announcement to internships, projects and
+                        DeepLeaf's product focus.
+                      </p>
+                    </div>
+                    <ExternalLink href="/deepleaf-cover-letter.pdf">Open PDF</ExternalLink>
+                  </article>
+                  <p className="small-note">
+                    Prepared for the class exercise; no application has been submitted.
+                  </p>
+                </>
+              )}
+              {active === 'linkedin' && (
+                <>
+                  <h2>LinkedIn self-review.</h2>
+                  <p className="lead">
+                    Use this checklist to review the public profile alongside the tailored
+                    documents.
+                  </p>
+                  <p>
+                    <ExternalLink href={LINKEDIN_URL}>Open LinkedIn profile</ExternalLink>
+                  </p>
+                  <p className="meta">
+                    {count} of {linkedinChecks.length} items reviewed
+                  </p>
+                  <ul className="checklist">
+                    {linkedinChecks.map((item, index) => (
+                      <li key={item}>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={Boolean(reviewed[index])}
+                            onChange={() => toggleCheck(index)}
+                          />
+                          <span>{item}</span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="small-note">
+                    Provisional self-review checklist. The class's exact checklist was not supplied,
+                    so these checks do not claim course compliance.
+                  </p>
+                </>
+              )}
+              {active === 'portfolio' && (
+                <>
+                  <h2>Evidence behind the application.</h2>
+                  <p className="lead">
+                    These projects demonstrate the backend, frontend and AI workflow work named in
+                    the announcement.
+                  </p>
+                  <p>
+                    <ExternalLink href="/">Open the digital portfolio</ExternalLink>
+                  </p>
+                  {projects.map(project => (
+                    <article className="item" key={project.title}>
+                      <p className="meta">{project.relation}</p>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                      <ExternalLink href={project.href}>View project repository</ExternalLink>
+                    </article>
+                  ))}
+                  <article className="item">
+                    <h3>Writing</h3>
+                    <p>
+                      Articles on model behavior and applied AI also show how I explain technical
+                      work.
+                    </p>
+                    {posts.map(([title, href]) => (
+                      <p key={href}>
+                        <ExternalLink href={href}>{title}</ExternalLink>
+                      </p>
+                    ))}
+                  </article>
+                </>
+              )}
+              {active === 'videos' && (
+                <>
+                  <h2>Three video slots.</h2>
+                  <p className="lead">
+                    The recordings have not been made yet. These slots are ready for the class
+                    videos when available.
+                  </p>
+                  <div className="video-list">
+                    <VideoPlaceholder
+                      title="Video 1 · hyperdoc introduction"
+                      detail="This same video will appear on the home view."
+                    />
+                    <VideoPlaceholder title="Video 2" detail="Recording and topic pending." />
+                    <VideoPlaceholder title="Video 3" detail="Recording and topic pending." />
+                  </div>
                 </>
               )}
             </section>
           </div>
           <footer className="footer">
-            <span>Built as a map of my AI and software work.</span>
+            <span>Class application exercise · DeepLeaf role checked 13 December 2026</span>
             <span>
-              <a href="https://github.com/yassernamez03" target="_blank" rel="noopener noreferrer">
-                GitHub
+              <a href="/">Portfolio</a> &nbsp; / &nbsp;{' '}
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn
               </a>{' '}
-              &nbsp; / &nbsp;{' '}
-              <a href="https://medium.com/@yasser.namez" target="_blank" rel="noopener noreferrer">
-                Medium
-              </a>{' '}
-              &nbsp; / &nbsp; <a href="/">Portfolio</a>
+              &nbsp; / &nbsp; <a href="mailto:yasser.namez3@gmail.com">Contact</a>
             </span>
           </footer>
         </div>
@@ -707,4 +972,5 @@ const Hyperdoc = () => {
     </ThemeProvider>
   );
 };
+
 export default Hyperdoc;
