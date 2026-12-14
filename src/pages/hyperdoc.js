@@ -3,21 +3,63 @@ import styled, { ThemeProvider } from 'styled-components';
 import { Head } from '@components';
 import { GlobalStyle, theme } from '@styles';
 
-const ROLE_URL = 'https://deepleaf.org/en/careers/fullstack-ai-engineering-intern';
+const ROLE_URL =
+  'https://careers.bcg.com/global/en/job/56340/Delivery-AI-%E2%80%8BEngineer%E2%80%8Bing-Intern';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/yasser-namez/';
 const branches = [
   { id: 'role', title: 'The announcement', hint: 'One real internship' },
   { id: 'documents', title: 'Application documents', hint: 'Resume + letter' },
   { id: 'linkedin', title: 'LinkedIn review', hint: 'Profile checklist' },
   { id: 'portfolio', title: 'Portfolio evidence', hint: 'Projects + writing' },
-  { id: 'videos', title: 'Three videos', hint: 'Recording placeholders' },
+  { id: 'videos', title: 'Three videos', hint: 'Scripts + placeholders' },
 ];
 const roleMatches = [
-  ['FastAPI and clear APIs', 'Elavi and INEOS internships'],
-  ['Next.js, React and TypeScript', 'Agentic RAG platform and job assistant'],
-  ['LangGraph, RAG and evaluation', 'Elavi prototype and two AI projects'],
-  ['Docker and cloud delivery', 'Job assistant infrastructure; AWS experience'],
-  ['Testing and product quality', 'Evaluation and review experience; test coverage to strengthen'],
+  ['Backend, REST APIs and PostgreSQL', 'Elavi, INEOS and Union Concept internships'],
+  ['React interfaces and API integration', 'Union Concept and full-stack projects'],
+  ['Business needs into technical requirements', 'Elavi workflows and Union Concept business modules'],
+  ['Maintainable delivery with Docker and Git', 'Seven-service job assistant and project infrastructure'],
+  ['AI applications and evaluation', 'LangGraph/RAG projects with tracing and review controls'],
+];
+const videoScripts = [
+  {
+    title: 'Video 1 · hyperdoc introduction',
+    detail: 'One-minute overview. This recording will also appear on the home view.',
+    duration: 'One minute maximum',
+    cue: 'Welcoming tone; look at the camera.',
+    paragraphs: [
+      "Hello, I'm Yasser Namez. This hyperdoc presents a focused practice application for BCG X Delivery's AI Engineering internship in Casablanca.",
+      'Begin with the official announcement, then compare the two tailored resumes and the cover letter. The LinkedIn branch offers a profile review checklist. The portfolio branch connects my projects and technical writing to the skills described in the application.',
+      'Three video spaces complete the exercise: this introduction, a video resume, and a final pitch. You can follow the map in any order. Together, its branches answer one question: how can I turn complex requirements into reliable AI and software that creates measurable value for the people using it?',
+      'Thank you for exploring my application.',
+    ],
+  },
+  {
+    title: 'Video 2 · video resume',
+    detail: 'One-minute introduction covering experience, three hard skills and three soft skills.',
+    duration: 'One minute maximum',
+    cue: 'Smile, greet the audience, and speak directly.',
+    paragraphs: [
+      "Hello, I'm Yasser Namez, a final-year software engineering student seeking the Delivery AI Engineering internship at BCG X in Casablanca.",
+      'At Elavi, I built FastAPI services and LangGraph workflows for financial analysis, combining retrieval, evaluation, and human approval. At Union Concept, I helped deliver Spring Boot and React features across business modules.',
+      'My three strongest technical skills are backend API design, AI workflow engineering, and full-stack integration with React and PostgreSQL. I also bring structured problem solving, clear communication, and disciplined persistence.',
+      'BCG X works where technical depth meets client impact. I want to contribute software that is maintainable, measurable, and genuinely useful. I would welcome the opportunity to prove that through real project work.',
+    ],
+  },
+  {
+    title: 'Video 3 · final pitch',
+    detail: 'A persuasive pitch grounded in the role and evidence from the portfolio.',
+    duration: 'Three minutes maximum',
+    cue: 'Steady eye contact. Begin calmly and build intensity through conviction.',
+    paragraphs: [
+      'An AI prototype can impress a room. A working product must create value after the presentation ends.',
+      'That is the problem I want to help BCG X solve. Clients bring complex requirements, imperfect data, and decisions that matter. They need engineers who can translate that ambiguity into secure software, clear interfaces, and results they can measure.',
+      'Here is what I offer: I can work across the path from a business need to a deployed application. I build APIs, connect data services, integrate frontend experiences, and develop AI workflows with explicit evaluation and human oversight.',
+      'At Elavi, I built a multi-agent financial analysis system with FastAPI and LangGraph, connected retrieval through PostgreSQL and pgvector, and added tracing and approval controls. At Union Concept, I helped deliver Spring Boot and React features for five business modules. My own full-stack and RAG projects show how I connect interfaces, services, and evidence. The code and writing are available in my portfolio.',
+      'The benefit is practical: less distance between the problem a client describes and the software a team can use. A well-defined API makes integration easier. A clear interface makes outcomes actionable. Evaluation reveals errors before they become expensive.',
+      'I would address the risks early. Vague scope, poor data, and untested assumptions can undermine even strong technology. I would define a narrow first release, agree on success measures, test the critical paths, and review the results with the team and the client.',
+      'I am asking for the opportunity to earn your confidence through one real contribution. Give me a problem with a clear standard of quality. I will bring the preparation, judgment, and persistence to help build a solution that holds up beyond the demo.',
+    ],
+  },
 ];
 const projects = [
   {
@@ -492,6 +534,26 @@ const Page = styled.main`
   .video-list .video-placeholder strong {
     font-size: 18px;
   }
+  .video-script {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 15px 18px;
+  }
+  .video-script summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .video-script p {
+    margin: 13px 0 0;
+    line-height: 1.65;
+    font-size: 14px;
+  }
+  .video-script .script-cue {
+    color: var(--muted);
+    font-style: italic;
+  }
   .footer {
     display: flex;
     justify-content: space-between;
@@ -690,7 +752,7 @@ const Hyperdoc = () => {
       <GlobalStyle />
       <Head
         title="Application hyperdoc | Yasser Namez"
-        description="An interactive class hyperdoc linking a real AI engineering internship announcement, tailored documents, LinkedIn review, portfolio evidence and video placeholders."
+        description="An interactive BCG X application hyperdoc linking the internship announcement, tailored documents, LinkedIn review, portfolio evidence and three video scripts."
       />
       <Page>
         <header className="topbar">
@@ -768,8 +830,8 @@ const Hyperdoc = () => {
                 <>
                   <h2>Follow the application.</h2>
                   <p className="lead">
-                    This hyperdoc is a class exercise built around DeepLeaf's Full-Stack &amp; AI
-                    Engineering Intern announcement in Morocco.
+                    This hyperdoc is a class exercise built around BCG X Delivery's AI Engineering
+                    Intern announcement in Casablanca.
                   </p>
                   <VideoPlaceholder
                     title="Introduction to this hyperdoc"
@@ -796,21 +858,21 @@ const Hyperdoc = () => {
                 <>
                   <h2>The target role.</h2>
                   <p className="lead">
-                    Full-Stack &amp; AI Engineering Intern at DeepLeaf, a Moroccan agritech company
-                    building agentic AI products.
+                    Delivery AI Engineering Intern with BCG X Delivery, working with consulting and
+                    product teams on client-facing software.
                   </p>
                   <div className="role-facts">
                     <div>
-                      <strong>Location</strong>Sidi Bennour, Morocco · in person
+                      <strong>Location</strong>Casablanca, Morocco
                     </div>
                     <div>
-                      <strong>Format</strong>Full-time internship · 6–9 months
+                      <strong>Format</strong>Six-month internship
                     </div>
                     <div>
-                      <strong>Source</strong>Official DeepLeaf careers page
+                      <strong>Source</strong>Official BCG careers announcement · job ID 56340
                     </div>
                     <div>
-                      <strong>Checked</strong>13 December 2026
+                      <strong>Checked</strong>14 December 2026
                     </div>
                   </div>
                   <p>
@@ -835,8 +897,8 @@ const Hyperdoc = () => {
                 <>
                   <h2>Tailored for this announcement.</h2>
                   <p className="lead">
-                    Each document foregrounds the FastAPI, Next.js, LangGraph, retrieval and
-                    delivery experience relevant to DeepLeaf.
+                    Each document connects my backend, React, PostgreSQL and AI experience to
+                    BCG X Delivery's engineering requirements.
                   </p>
                   <article className="item doc-row">
                     <div>
@@ -846,7 +908,7 @@ const Hyperdoc = () => {
                         evidence.
                       </p>
                     </div>
-                    <ExternalLink href="/deepleaf-ats-resume.pdf">Open PDF</ExternalLink>
+                    <ExternalLink href="/bcgx-ats-resume.pdf">Open PDF</ExternalLink>
                   </article>
                   <article className="item doc-row">
                     <div>
@@ -856,17 +918,17 @@ const Hyperdoc = () => {
                         portrait.
                       </p>
                     </div>
-                    <ExternalLink href="/deepleaf-photo-resume.pdf">Open PDF</ExternalLink>
+                    <ExternalLink href="/bcgx-photo-resume.pdf">Open PDF</ExternalLink>
                   </article>
                   <article className="item doc-row">
                     <div>
                       <h3>Cover letter</h3>
                       <p>
                         A one-page letter connecting the announcement to internships, projects and
-                        DeepLeaf's product focus.
+                        BCG X's client-focused engineering work.
                       </p>
                     </div>
-                    <ExternalLink href="/deepleaf-cover-letter.pdf">Open PDF</ExternalLink>
+                    <ExternalLink href="/bcgx-cover-letter.pdf">Open PDF</ExternalLink>
                   </article>
                   <p className="small-note">
                     Prepared for the class exercise; no application has been submitted.
@@ -940,25 +1002,31 @@ const Hyperdoc = () => {
               )}
               {active === 'videos' && (
                 <>
-                  <h2>Three video slots.</h2>
+                  <h2>Three video slots and scripts.</h2>
                   <p className="lead">
-                    The recordings have not been made yet. These slots are ready for the class
-                    videos when available.
+                    The recordings have not been made yet. Each slot has a script based on the
+                    class prompts and tailored to the BCG X application.
                   </p>
                   <div className="video-list">
-                    <VideoPlaceholder
-                      title="Video 1 · hyperdoc introduction"
-                      detail="This same video will appear on the home view."
-                    />
-                    <VideoPlaceholder title="Video 2" detail="Recording and topic pending." />
-                    <VideoPlaceholder title="Video 3" detail="Recording and topic pending." />
+                    {videoScripts.map(video => (
+                      <div key={video.title}>
+                        <VideoPlaceholder title={video.title} detail={video.detail} />
+                        <details className="video-script">
+                          <summary>Read script · {video.duration}</summary>
+                          <p className="script-cue">{video.cue}</p>
+                          {video.paragraphs.map(paragraphText => (
+                            <p key={paragraphText}>{paragraphText}</p>
+                          ))}
+                        </details>
+                      </div>
+                    ))}
                   </div>
                 </>
               )}
             </section>
           </div>
           <footer className="footer">
-            <span>Class application exercise · DeepLeaf role checked 13 December 2026</span>
+            <span>Class application exercise · BCG X role checked 14 December 2026</span>
             <span>
               <a href="/">Portfolio</a> &nbsp; / &nbsp;{' '}
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
