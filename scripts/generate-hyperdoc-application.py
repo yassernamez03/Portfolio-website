@@ -1,12 +1,11 @@
-"""Generate DeepLeaf resume PDFs; optionally regenerate the cover letter.
+"""Generate the BCG X application PDFs used by the hyperdoc.
 
-The content is a class exercise based on the public DeepLeaf internship page
+The content is a class exercise based on BCG X Delivery's internship posting
 and Yasser Namez's existing CV and project notes. It is not a submitted
 application.
 """
 
 from pathlib import Path
-import sys
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -119,7 +118,7 @@ def resume_story(visual=False):
     s = styles(visual)
     story = [
         paragraph("Yasser Namez", s["name"]),
-        paragraph("Target: Full-Stack &amp; AI Engineering Intern | DeepLeaf", s["target"]),
+        paragraph("Target: Delivery AI Engineering Intern | BCG X", s["target"]),
         paragraph(
             "Morocco | +212 629143965 | yasser.namez3@gmail.com<br/>"
             "linkedin.com/in/yasser-namez/ | github.com/yassernamez03 | yassernamez.tech | "
@@ -134,8 +133,8 @@ def resume_story(visual=False):
             "secure backend services (Spring Boot, FastAPI, Django), REST APIs, asynchronous "
             "workflows, full-stack products, role-based access control (RBAC), and AI integrations. "
             "Seeking a final-year internship (PFE) to deliver reliable, user-focused software. "
-            "My FastAPI, Next.js, LangGraph, RAG, and PostgreSQL work aligns with DeepLeaf's "
-            "full-stack and AI engineering role.",
+            "My FastAPI, React, PostgreSQL, and AI workflow experience aligns with BCG X "
+            "Delivery's client-focused engineering work.",
             s["body"],
         )
     )
@@ -240,9 +239,9 @@ def draw_visual_header(canvas, doc):
     canvas.setFont("Helvetica-Bold", 24)
     canvas.drawString(44, PAGE_HEIGHT - 55, "Yasser Namez")
     canvas.setFont("Helvetica", 11)
-    canvas.drawString(44, PAGE_HEIGHT - 76, "Target: Full-Stack & AI Engineering Intern")
+    canvas.drawString(44, PAGE_HEIGHT - 76, "Target: Delivery AI Engineering Intern")
     canvas.setFont("Helvetica", 8)
-    canvas.drawString(44, PAGE_HEIGHT - 93, "DeepLeaf application | Morocco")
+    canvas.drawString(44, PAGE_HEIGHT - 93, "BCG X Delivery | Casablanca")
     canvas.drawString(44, PAGE_HEIGHT - 106, "yasser.namez3@gmail.com | +212 629143965")
     canvas.drawString(44, PAGE_HEIGHT - 119, "linkedin.com/in/yasser-namez/ | github.com/yassernamez03")
     portrait = ImageReader(str(PORTRAIT))
@@ -262,7 +261,7 @@ def draw_visual_later_header(canvas, doc):
     canvas.setFont("Helvetica-Bold", 11)
     canvas.drawString(44, PAGE_HEIGHT - 25, "Yasser Namez")
     canvas.setFont("Helvetica", 8)
-    canvas.drawRightString(PAGE_WIDTH - 44, PAGE_HEIGHT - 25, "DeepLeaf application")
+    canvas.drawRightString(PAGE_WIDTH - 44, PAGE_HEIGHT - 25, "BCG X application")
     canvas.setFillColor(MUTED)
     canvas.drawRightString(PAGE_WIDTH - 44, 23, f"{doc.page} / 2")
     canvas.restoreState()
@@ -278,13 +277,13 @@ def draw_ats_footer(canvas, doc):
 
 def build_resumes():
     OUTPUT.mkdir(exist_ok=True)
-    ats = OUTPUT / "deepleaf-ats-resume.pdf"
+    ats = OUTPUT / "bcgx-ats-resume.pdf"
     SimpleDocTemplate(
         str(ats), pagesize=A4, leftMargin=44, rightMargin=44, topMargin=40,
-        bottomMargin=38, title="Yasser Namez - DeepLeaf ATS resume", author="Yasser Namez",
+        bottomMargin=38, title="Yasser Namez - BCG X ATS resume", author="Yasser Namez",
     ).build(resume_story(), onFirstPage=draw_ats_footer, onLaterPages=draw_ats_footer)
 
-    visual = OUTPUT / "deepleaf-photo-resume.pdf"
+    visual = OUTPUT / "bcgx-photo-resume.pdf"
     story = resume_story(visual=True)
     # The designed header carries the name and target, so the body begins at Profile.
     story = [
@@ -295,7 +294,7 @@ def build_resumes():
     ]
     doc = BaseDocTemplate(
         str(visual), pagesize=A4,
-        title="Yasser Namez - DeepLeaf visual resume", author="Yasser Namez",
+        title="Yasser Namez - BCG X visual resume", author="Yasser Namez",
     )
     first_frame = Frame(44, 40, PAGE_WIDTH - 88, PAGE_HEIGHT - 185, leftPadding=0,
                         bottomPadding=0, rightPadding=0, topPadding=0)
@@ -310,52 +309,52 @@ def build_resumes():
 
 
 def build_letter():
-    output = OUTPUT / "deepleaf-cover-letter.pdf"
+    output = OUTPUT / "bcgx-cover-letter.pdf"
     s = styles()
     letter = [
         paragraph("Yasser Namez", s["name"]),
         paragraph("Morocco | +212 629143965 | yasser.namez3@gmail.com", s["contact"]),
         Spacer(1, 20),
-        paragraph("13 December 2026", s["body"]),
+        paragraph("14 December 2026", s["body"]),
         Spacer(1, 11),
-        paragraph("DeepLeaf Hiring Team<br/>Sidi Bennour, Morocco", s["body"]),
+        paragraph("BCG X Delivery Hiring Team<br/>Casablanca, Morocco", s["body"]),
         Spacer(1, 16),
-        paragraph("<b>Re: Full-Stack &amp; AI Engineering Intern</b>", s["body"]),
+        paragraph("<b>Re: Delivery AI Engineering Intern (Job ID 56340)</b>", s["body"]),
         Spacer(1, 12),
-        paragraph("Dear DeepLeaf Hiring Team,", s["body"]),
+        paragraph("Dear BCG X Delivery Hiring Team,", s["body"]),
         Spacer(1, 10),
         paragraph(
-            "I am applying for the Full-Stack &amp; AI Engineering Intern role. I am a final-year "
-            "Software Engineering student at ENSET Mohammedia, and the combination of FastAPI "
-            "services, Next.js interfaces and agentic workflows in your announcement closely "
-            "matches the systems I have been building.",
+            "I am applying for the Delivery AI Engineering Intern role in Casablanca. I am a "
+            "final-year Software Engineering student at ENSET Mohammedia. The opportunity to "
+            "translate business needs into secure, maintainable software alongside consultants "
+            "and engineers matches the work I have pursued in internships and projects.",
             s["body"],
         ),
         Spacer(1, 10),
         paragraph(
-            "At Elavi, I prototyped financial-analysis workflows with FastAPI and LangGraph, "
-            "connected document retrieval to structured analysis, and worked with evaluation and "
-            "human-review controls. Earlier, at INEOS Cyberdefense, I contributed to a FastAPI "
-            "and PostgreSQL platform that brought findings from several scanners into one workflow. "
-            "These experiences taught me to treat reliability, traceability and user needs as part "
-            "of the engineering task.",
+            "At Elavi, I built financial-analysis workflows with FastAPI and LangGraph, connected "
+            "document retrieval to structured analysis, and added evaluation and human-review "
+            "controls. At INEOS, I contributed to a FastAPI and PostgreSQL platform that combined "
+            "findings from five scanners. At Union Concept, I developed Spring Boot and React "
+            "features across business modules and integrated REST APIs with PostgreSQL. These "
+            "experiences taught me to connect technical decisions to a clear user and business need.",
             s["body"],
         ),
         Spacer(1, 10),
         paragraph(
-            "My Agentic RAG Documentation Platform is a Next.js and TypeScript prototype that "
-            "ingests PDFs, retrieves evidence with PostgreSQL/pgvector and attributes sources in "
-            "answers. My Intelligent Job Application Assistant connects a Next.js interface to "
-            "FastAPI services and LangGraph workflows. Together, these projects give me a relevant "
-            "starting point for DeepLeaf's full-stack and AI work, while leaving plenty for me to "
-            "learn from your team and the agricultural domain.",
+            "My Agentic RAG Documentation Platform ingests PDFs, retrieves evidence with "
+            "PostgreSQL/pgvector, and attributes sources in answers. My Intelligent Job Application "
+            "Assistant connects a Next.js interface to FastAPI services and LangGraph workflows. "
+            "Together, these projects demonstrate how I approach backend services, frontend "
+            "integration, AI quality, and delivery across a product's lifecycle.",
             s["body"],
         ),
         Spacer(1, 10),
         paragraph(
-            "I would welcome a conversation about the role and how I could contribute to useful, "
-            "well-grounded tools for DeepLeaf's users. My portfolio and project repositories are "
-            "linked in the accompanying resume.",
+            "BCG X's emphasis on structured problem solving, clean engineering, and measurable "
+            "client impact is the environment in which I hope to grow. I would welcome a "
+            "conversation about how I could contribute to your Casablanca team. My portfolio "
+            "and project repositories are linked in the accompanying resume.",
             s["body"],
         ),
         Spacer(1, 15),
@@ -363,14 +362,11 @@ def build_letter():
     ]
     SimpleDocTemplate(
         str(output), pagesize=A4, leftMargin=54, rightMargin=54, topMargin=55,
-        bottomMargin=48, title="Yasser Namez - DeepLeaf cover letter", author="Yasser Namez",
+        bottomMargin=48, title="Yasser Namez - BCG X cover letter", author="Yasser Namez",
     ).build(letter)
     return output
 
 
 if __name__ == "__main__":
-    outputs = list(build_resumes())
-    if "--letter" in sys.argv:
-        outputs.append(build_letter())
-    for file in outputs:
+    for file in (*build_resumes(), build_letter()):
         print(file)
