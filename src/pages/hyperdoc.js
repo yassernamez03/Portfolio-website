@@ -767,14 +767,6 @@ const Hyperdoc = () => {
         </header>
         <div className="shell">
           <section className="intro" aria-label="Introduction">
-            <div>
-              <p className="eyebrow">Class hyperdoc / Software + AI</p>
-              <h1>One role. One application.</h1>
-            </div>
-            <p className="intro-copy">
-              Explore a real internship announcement, the documents tailored to it, and the work
-              that supports the application.
-            </p>
           </section>
           <div className="workspace">
             <nav className="map" aria-label="Explore hyperdoc sections">
@@ -1026,7 +1018,6 @@ const Hyperdoc = () => {
             </section>
           </div>
           <footer className="footer">
-            <span>Class application exercise · BCG X role checked 14 December 2026</span>
             <span>
               <a href="/">Portfolio</a> &nbsp; / &nbsp;{' '}
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
