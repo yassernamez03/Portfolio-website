@@ -11,7 +11,7 @@ const branches = [
   { id: 'documents', title: 'Application documents', hint: 'Resume + letter' },
   { id: 'linkedin', title: 'LinkedIn review', hint: 'Profile checklist' },
   { id: 'portfolio', title: 'Portfolio evidence', hint: 'Projects + writing' },
-  { id: 'videos', title: 'Two videos', hint: 'Scripts + placeholders' },
+  { id: 'videos', title: 'Two videos', hint: 'Resume + final pitch' },
 ];
 const roleMatches = [
   ['Backend, REST APIs and PostgreSQL', 'Elavi, INEOS and Union Concept internships'],
@@ -20,35 +20,16 @@ const roleMatches = [
   ['Maintainable delivery with Docker and Git', 'Seven-service job assistant and project infrastructure'],
   ['AI applications and evaluation', 'LangGraph/RAG projects with tracing and review controls'],
 ];
-const videoScripts = [
+const videos = [
   {
     title: 'Video 1 · video resume',
     detail: 'One-minute introduction covering experience, three hard skills and three soft skills.',
     src: '/videos/video-1-resume.mp4',
-    duration: 'One minute maximum',
-    cue: 'Smile, greet the audience, and speak directly.',
-    paragraphs: [
-      "Hello, I'm Yasser Namez, a final-year software engineering student seeking the Delivery AI Engineering internship at BCG X in Casablanca.",
-      'At Elavi, I built FastAPI services and LangGraph workflows for financial analysis, combining retrieval, evaluation, and human approval. At Union Concept, I helped deliver Spring Boot and React features across business modules.',
-      'My three strongest technical skills are backend API design, AI workflow engineering, and full-stack integration with React and PostgreSQL. I also bring structured problem solving, clear communication, and disciplined persistence.',
-      'BCG X works where technical depth meets client impact. I want to contribute software that is maintainable, measurable, and genuinely useful. I would welcome the opportunity to prove that through real project work.',
-    ],
   },
   {
     title: 'Video 2 · final pitch',
     detail: 'A persuasive pitch grounded in the role and evidence from the portfolio.',
     src: '/videos/video-2-pitch.mp4',
-    duration: 'Three minutes maximum',
-    cue: 'Steady eye contact. Begin calmly and build intensity through conviction.',
-    paragraphs: [
-      'An AI prototype can impress a room. A working product must create value after the presentation ends.',
-      'That is the problem I want to help BCG X solve. Clients bring complex requirements, imperfect data, and decisions that matter. They need engineers who can translate that ambiguity into secure software, clear interfaces, and results they can measure.',
-      'Here is what I offer: I can work across the path from a business need to a deployed application. I build APIs, connect data services, integrate frontend experiences, and develop AI workflows with explicit evaluation and human oversight.',
-      'At Elavi, I built a multi-agent financial analysis system with FastAPI and LangGraph, connected retrieval through PostgreSQL and pgvector, and added tracing and approval controls. At Union Concept, I helped deliver Spring Boot and React features for five business modules. My own full-stack and RAG projects show how I connect interfaces, services, and evidence. The code and writing are available in my portfolio.',
-      'The benefit is practical: less distance between the problem a client describes and the software a team can use. A well-defined API makes integration easier. A clear interface makes outcomes actionable. Evaluation reveals errors before they become expensive.',
-      'I would address the risks early. Vague scope, poor data, and untested assumptions can undermine even strong technology. I would define a narrow first release, agree on success measures, test the critical paths, and review the results with the team and the client.',
-      'I am asking for the opportunity to earn your confidence through one real contribution. Give me a problem with a clear standard of quality. I will bring the preparation, judgment, and persistence to help build a solution that holds up beyond the demo.',
-    ],
   },
 ];
 const projects = [
@@ -507,26 +488,6 @@ const Page = styled.main`
   .video-list .video-player-copy strong {
     font-size: 18px;
   }
-  .video-script {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: 15px 18px;
-  }
-  .video-script summary {
-    cursor: pointer;
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .video-script p {
-    margin: 13px 0 0;
-    line-height: 1.65;
-    font-size: 14px;
-  }
-  .video-script .script-cue {
-    color: var(--muted);
-    font-style: italic;
-  }
   .footer {
     display: flex;
     justify-content: space-between;
@@ -668,16 +629,6 @@ const VideoPlayer = ({ title, detail, src }) => (
   </div>
 );
 
-const VideoScript = ({ video }) => (
-  <details className="video-script">
-    <summary>Read script · {video.duration}</summary>
-    <p className="script-cue">{video.cue}</p>
-    {video.paragraphs.map(paragraphText => (
-      <p key={paragraphText}>{paragraphText}</p>
-    ))}
-  </details>
-);
-
 const ExternalLink = ({ href, children }) => (
   <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">
     {children}
@@ -732,7 +683,7 @@ const Hyperdoc = () => {
       <GlobalStyle />
       <Head
         title="Application hyperdoc | Yasser Namez"
-        description="An interactive BCG X application hyperdoc linking the internship announcement, tailored documents, LinkedIn review, portfolio evidence and two video scripts."
+        description="An interactive BCG X application hyperdoc linking the internship announcement, tailored documents, LinkedIn review, portfolio evidence and two videos."
       />
       <Page>
         <header className="topbar">
@@ -964,16 +915,12 @@ const Hyperdoc = () => {
               )}
               {active === 'videos' && (
                 <>
-                  <h2>Two videos and scripts.</h2>
-                  <p className="lead">
-                    Each recording is paired with the script used for the class prompt and tailored
-                    to the BCG X application.
-                  </p>
+                  <h2>Two videos.</h2>
+                  <p className="lead">Watch the video resume and final pitch.</p>
                   <div className="video-list">
-                    {videoScripts.map(video => (
+                    {videos.map(video => (
                       <div key={video.title}>
                         <VideoPlayer title={video.title} detail={video.detail} src={video.src} />
-                        <VideoScript video={video} />
                       </div>
                     ))}
                   </div>
