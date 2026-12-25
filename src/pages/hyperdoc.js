@@ -11,7 +11,7 @@ const branches = [
   { id: 'documents', title: 'Application documents', hint: 'Resume + letter' },
   { id: 'linkedin', title: 'LinkedIn review', hint: 'Profile checklist' },
   { id: 'portfolio', title: 'Portfolio evidence', hint: 'Projects + writing' },
-  { id: 'videos', title: 'Three videos', hint: 'Scripts + placeholders' },
+  { id: 'videos', title: 'Two videos', hint: 'Scripts + placeholders' },
 ];
 const roleMatches = [
   ['Backend, REST APIs and PostgreSQL', 'Elavi, INEOS and Union Concept internships'],
@@ -22,20 +22,9 @@ const roleMatches = [
 ];
 const videoScripts = [
   {
-    title: 'Video 1 · hyperdoc introduction',
-    detail: 'One-minute overview. This recording will also appear on the home view.',
-    duration: 'One minute maximum',
-    cue: 'Welcoming tone; look at the camera.',
-    paragraphs: [
-      "Hello, I'm Yasser Namez. This hyperdoc presents a focused practice application for BCG X Delivery's AI Engineering internship in Casablanca.",
-      'Begin with the official announcement, then compare the two tailored resumes and the cover letter. The LinkedIn branch offers a profile review checklist. The portfolio branch connects my projects and technical writing to the skills described in the application.',
-      'Three video spaces complete the exercise: this introduction, a video resume, and a final pitch. You can follow the map in any order. Together, its branches answer one question: how can I turn complex requirements into reliable AI and software that creates measurable value for the people using it?',
-      'Thank you for exploring my application.',
-    ],
-  },
-  {
-    title: 'Video 2 · video resume',
+    title: 'Video 1 · video resume',
     detail: 'One-minute introduction covering experience, three hard skills and three soft skills.',
+    src: '/videos/video-1-resume.mp4',
     duration: 'One minute maximum',
     cue: 'Smile, greet the audience, and speak directly.',
     paragraphs: [
@@ -46,8 +35,9 @@ const videoScripts = [
     ],
   },
   {
-    title: 'Video 3 · final pitch',
+    title: 'Video 2 · final pitch',
     detail: 'A persuasive pitch grounded in the role and evidence from the portfolio.',
+    src: '/videos/video-2-pitch.mp4',
     duration: 'Three minutes maximum',
     cue: 'Steady eye contact. Begin calmly and build intensity through conviction.',
     paragraphs: [
@@ -166,13 +156,6 @@ const Page = styled.main`
   .toplink:hover {
     color: var(--accent);
   }
-  .intro {
-    padding: clamp(42px, 5vw, 72px) 0 30px;
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 40px;
-  }
   .eyebrow,
   .map-top,
   .branch-hint,
@@ -196,13 +179,6 @@ const Page = styled.main`
     font-size: clamp(40px, 5vw, 74px);
     line-height: 1;
     letter-spacing: -0.06em;
-    margin: 0;
-  }
-  .intro-copy {
-    max-width: 470px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.6;
     margin: 0;
   }
   .workspace {
@@ -404,32 +380,30 @@ const Page = styled.main`
   .text-link:hover {
     color: var(--ink);
   }
-  .video-placeholder {
-    min-height: 230px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
+  .video-player {
     margin: 18px 0 20px;
-    border: 1px dashed rgba(91, 192, 190, 0.6);
+    border: 1px solid var(--line);
     background: var(--surface);
-    text-align: center;
+    overflow: hidden;
   }
-  .video-label {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .video-player video {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    background: #000;
   }
-  .video-placeholder strong {
+  .video-player-copy {
+    padding: 16px 18px;
+  }
+  .video-player-copy strong {
+    display: block;
     font-size: clamp(20px, 2vw, 28px);
-    margin: 12px 0 4px;
+    margin-bottom: 4px;
   }
-  .video-placeholder p {
-    max-width: 390px;
+  .video-player-copy p {
     margin: 0;
     font-size: 14px;
+    color: var(--muted);
   }
   .path {
     display: grid;
@@ -527,11 +501,10 @@ const Page = styled.main`
     gap: 12px;
     margin-top: 20px;
   }
-  .video-list .video-placeholder {
-    min-height: 135px;
+  .video-list .video-player {
     margin: 0;
   }
-  .video-list .video-placeholder strong {
+  .video-list .video-player-copy strong {
     font-size: 18px;
   }
   .video-script {
@@ -586,14 +559,6 @@ const Page = styled.main`
     }
     .toplink {
       font-size: 11px;
-    }
-    .intro {
-      display: block;
-      padding: 38px 0 25px;
-    }
-    .intro-copy {
-      margin-top: 18px;
-      font-size: 16px;
     }
     .map {
       padding: 18px;
@@ -690,12 +655,27 @@ const Page = styled.main`
   }
 `;
 
-const VideoPlaceholder = ({ title, detail }) => (
-  <div className="video-placeholder" role="group" aria-label={title}>
-    <span className="video-label">Recording placeholder</span>
-    <strong>{title}</strong>
-    <p>{detail}</p>
+const VideoPlayer = ({ title, detail, src }) => (
+  <div className="video-player" role="group" aria-label={title}>
+    <video controls preload="metadata" aria-label={title}>
+      <source src={src} type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div className="video-player-copy">
+      <strong>{title}</strong>
+      <p>{detail}</p>
+    </div>
   </div>
+);
+
+const VideoScript = ({ video }) => (
+  <details className="video-script">
+    <summary>Read script · {video.duration}</summary>
+    <p className="script-cue">{video.cue}</p>
+    {video.paragraphs.map(paragraphText => (
+      <p key={paragraphText}>{paragraphText}</p>
+    ))}
+  </details>
 );
 
 const ExternalLink = ({ href, children }) => (
@@ -752,7 +732,7 @@ const Hyperdoc = () => {
       <GlobalStyle />
       <Head
         title="Application hyperdoc | Yasser Namez"
-        description="An interactive BCG X application hyperdoc linking the internship announcement, tailored documents, LinkedIn review, portfolio evidence and three video scripts."
+        description="An interactive BCG X application hyperdoc linking the internship announcement, tailored documents, LinkedIn review, portfolio evidence and two video scripts."
       />
       <Page>
         <header className="topbar">
@@ -766,8 +746,6 @@ const Hyperdoc = () => {
           </div>
         </header>
         <div className="shell">
-          <section className="intro" aria-label="Introduction">
-          </section>
           <div className="workspace">
             <nav className="map" aria-label="Explore hyperdoc sections">
               <div className="map-top">
@@ -797,7 +775,7 @@ const Hyperdoc = () => {
                     <br />
                     here
                   </strong>
-                  <span>Home / intro</span>
+                  <span>Home / overview</span>
                 </button>
                 {branches.map(branch => (
                   <button
@@ -824,14 +802,6 @@ const Hyperdoc = () => {
                   <p className="lead">
                     This hyperdoc is a class exercise built around BCG X Delivery's AI Engineering
                     Intern announcement in Casablanca.
-                  </p>
-                  <VideoPlaceholder
-                    title="Introduction to this hyperdoc"
-                    detail="The presentation video will be embedded here after it is recorded."
-                  />
-                  <p className="small-note">
-                    The introduction is also the first of the three video slots. No recording is
-                    available yet.
                   </p>
                   <div className="path">
                     <button type="button" onClick={() => select('role')}>
@@ -994,22 +964,16 @@ const Hyperdoc = () => {
               )}
               {active === 'videos' && (
                 <>
-                  <h2>Three video slots and scripts.</h2>
+                  <h2>Two videos and scripts.</h2>
                   <p className="lead">
-                    The recordings have not been made yet. Each slot has a script based on the
-                    class prompts and tailored to the BCG X application.
+                    Each recording is paired with the script used for the class prompt and tailored
+                    to the BCG X application.
                   </p>
                   <div className="video-list">
                     {videoScripts.map(video => (
                       <div key={video.title}>
-                        <VideoPlaceholder title={video.title} detail={video.detail} />
-                        <details className="video-script">
-                          <summary>Read script · {video.duration}</summary>
-                          <p className="script-cue">{video.cue}</p>
-                          {video.paragraphs.map(paragraphText => (
-                            <p key={paragraphText}>{paragraphText}</p>
-                          ))}
-                        </details>
+                        <VideoPlayer title={video.title} detail={video.detail} src={video.src} />
+                        <VideoScript video={video} />
                       </div>
                     ))}
                   </div>
